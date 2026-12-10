@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Set Up 2FA | JobFinder{% endblock %}
+
+{% block content %}
+
+<section class="auth-container">
+
+    <div class="auth-card">
+
+        <div class="auth-heading">
+            <h1>Set Up Two-Factor Authentication</h1>
+            <p>Add an extra layer of security to your account.</p>
+        </div>
+
+        <div class="auth-instructions">
+
+            <ol>
+                <li>Download Google Authenticator on your phone.</li>
+                <li>Open the app and tap the plus button.</li>
+                <li>Select Scan a QR Code.</li>
+                <li>Scan the QR code below.</li>
+            </ol>
+
+        </div>
+
+        <div class="qr-container">
+            <img src="data:image/png;base64,{{ qr_code }}"
+                 alt="Google Authenticator setup QR code">
+        </div>
+
+        {% if error %}
+            <div class="auth-error">{{ error }}</div>
+        {% endif %}
+
+        <form class="auth-form" method="POST">
+
+            <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token }}">
+
+            <label for="code">Verification Code</label>
+
+            <input type="text"
+                   id="code"
+                   name="code"
+                   class="otp-input"
+                   placeholder="000000"
+                   maxlength="6"
+                   minlength="6"
+                   pattern="[0-9]{6}"
+                   inputmode="numeric"
+                   autocomplete="one-time-code"
+                   required>
+
+            <button type="submit" class="auth-btn">
+                Verify & Continue
+            </button>
+
+        </form>
+
+        <p class="security-note">
+            Enter the six-digit code displayed in your app.
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

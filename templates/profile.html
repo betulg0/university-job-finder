@@ -1,0 +1,296 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile | JobFinder{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <h1>My Profile</h1>
+    <p>Manage your profile and job applications.</p>
+</section>
+
+{% if current_user.is_authenticated and current_user.role == 'student' %}
+
+<section class="student-dashboard">
+
+    <!-- Sidebar -->
+
+    <aside class="profile-sidebar">
+
+        <div class="sidebar-user">
+
+            <img src="{{ url_for('static', filename='images/acc.svg') }}"
+                 alt="Profile">
+
+            <h3>{{ current_user.name }}</h3>
+            <p>Student</p>
+
+        </div>
+
+        <nav class="profile-navigation">
+
+            <a href="#personal" class="active">
+                Personal Profile
+            </a>
+
+            <a href="#resume">
+                Resume & Documents
+            </a>
+
+            <a href="#applications">
+                My Applications
+            </a>
+
+            <a href="#settings">
+                Account Settings
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <div class="profile-main">
+
+        <section class="dashboard-card" id="personal">
+
+            <h2>Personal Information</h2>
+            <p class="card-description">
+                Keep your profile up to date for potential employers.
+            </p>
+
+            {% if saved %}
+                <div class="success-message">
+                    Your profile has been updated successfully.
+                </div>
+            {% endif %}
+
+            <form class="profile-form" method="POST">
+
+                <input type="hidden" name="csrf_token"
+                       value="{{ logout_token }}">
+
+                <div class="profile-form-grid">
+
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text"
+                               value="{{ current_user.name }}"
+                               readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email"
+                               value="{{ current_user.email }}"
+                               readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="university">University</label>
+                        <input type="text"
+                               id="university"
+                               name="university"
+                               value="{{ student.university }}"
+                               maxlength="150">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="major">Major</label>
+                        <input type="text"
+                               id="major"
+                               name="major"
+                               value="{{ student.major }}"
+                               placeholder="Enter your major"
+                               maxlength="150">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="graduation_year">
+                            Graduation Year
+                        </label>
+
+                        <select id="graduation_year"
+                                name="graduation_year">
+
+                            <option value="">Select year</option>
+
+                            {% for year in range(2026, 2034) %}
+
+                                <option value="{{ year }}"
+                                    {% if student.graduation_year == year|string %}
+                                        selected
+                                    {% endif %}>
+                                    {{ year }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Account Type</label>
+                        <input type="text" value="Student" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="linkedin">LinkedIn</label>
+                        <input type="url"
+                               id="linkedin"
+                               name="linkedin"
+                               value="{{ student.linkedin }}"
+                               placeholder="https://linkedin.com/in/..."
+                               maxlength="500">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="portfolio">GitHub / Portfolio</label>
+                        <input type="url"
+                               id="portfolio"
+                               name="portfolio"
+                               value="{{ student.portfolio }}"
+                               placeholder="https://..."
+                               maxlength="500">
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="bio">About Me</label>
+
+                    <textarea id="bio"
+                              name="bio"
+                              rows="4"
+                              maxlength="2000"
+                              placeholder="Tell employers a little about yourself.">{{ student.bio }}</textarea>
+                </div>
+
+                <div class="profile-form-actions">
+                    <button type="submit" class="primary-btn">
+                        Save Changes
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Resume -->
+
+        <section class="dashboard-card" id="resume">
+
+            <h2>Resume & Documents</h2>
+
+            <p class="card-description">
+                Manage your resume and supporting documents.
+            </p>
+
+            <div class="resume-upload">
+
+                <img src="{{ url_for('static', filename='images/resume.svg') }}"
+                     alt="">
+
+                <h3>Upload your resume</h3>
+
+                <p>PDF, DOC, DOCX — Maximum 5 MB</p>
+
+                <button class="primary-btn" disabled>
+                    Upload Resume
+                </button>
+
+                <p class="placeholder-note">
+                    Resume uploads will be available soon.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Applications -->
+
+        <section class="dashboard-card" id="applications">
+
+            <h2>My Applications</h2>
+
+            <div class="dashboard-empty">
+
+                <h3>No applications yet</h3>
+
+                <p>Explore available opportunities to get started.</p>
+
+                <a href="{{ url_for('jobs') }}" class="primary-btn">
+                    Browse Jobs
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Settings -->
+
+        <section class="dashboard-card" id="settings">
+
+            <h2>Account Settings</h2>
+
+            <div class="settings-row">
+
+                <div>
+                    <h3>Two-Factor Authentication</h3>
+                    <p>Protect your account with Google Authenticator.</p>
+                </div>
+
+                <span class="security-status">
+                    {% if current_user.otp_enabled %}
+                        Enabled
+                    {% else %}
+                        Not enabled
+                    {% endif %}
+                </span>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</section>
+
+{% elif current_user.is_authenticated %}
+
+<section class="profile-container">
+    <div class="profile-card">
+        <h2>Welcome, {{ current_user.name }}!</h2>
+        <p>Your account type is {{ current_user.role | capitalize }}.</p>
+        <p>Your dashboard is coming soon.</p>
+    </div>
+</section>
+
+{% else %}
+
+<section class="profile-container">
+
+    <div class="profile-card">
+
+        <h2>You're not logged in</h2>
+
+        <p>Please log in to view your profile, manage your resume,
+           and track your job applications.</p>
+
+        <a href="{{ url_for('login') }}" class="primary-btn">
+            Log In
+        </a>
+
+        <p class="signup-text">
+            Don't have an account?
+            <a href="{{ url_for('register') }}">Sign Up</a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+{% endblock %}

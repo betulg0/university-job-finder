@@ -1,0 +1,116 @@
+
+{% extends "base.html" %}
+
+{% block title %}Find Jobs | University Job Finder{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <h1>Find Jobs</h1>
+    <p>Explore job and internship opportunities.</p>
+</section>
+
+{% if api_error %}
+    <p class="api-notice">
+        External jobs are temporarily unavailable.
+        Please try again later.
+    </p>
+{% endif %}
+
+<section class="jobs-container">
+
+    <form class="job-filters" method="GET"
+          action="{{ url_for('jobs') }}">
+
+        <input type="text" name="search"
+               placeholder="Job title, company, or keyword"
+               value="{{ search }}"
+               aria-label="Search jobs">
+
+        <select name="category" aria-label="Job category">
+            <option value="">All Categories</option>
+
+            <option value="campus"
+                {% if category == 'campus' %}selected{% endif %}>
+                On Campus
+            </option>
+
+            <option value="external"
+                {% if category == 'external' %}selected{% endif %}>
+                External
+            </option>
+        </select>
+
+        <select name="type" aria-label="Employment type">
+            <option value="">All Job Types</option>
+
+            {% for type in ['Full-time', 'Part-time', 'Internship'] %}
+                <option value="{{ type }}"
+                    {% if job_type == type %}selected{% endif %}>
+                    {{ type }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Search</button>
+
+        <a href="{{ url_for('jobs') }}">Clear Filters</a>
+
+    </form>
+
+    <p class="results-count">{{ jobs|length }} opportunities found</p>
+
+    <div class="job-list">
+
+        {% for job in jobs %}
+
+        <div class="job-listing">
+
+            <span class="job-tag">
+                {% if job.category == 'campus' %}
+                    On Campus
+                {% else %}
+                    External
+                {% endif %}
+            </span>
+
+            <h2>{{ job.title }}</h2>
+            <p class="company-name">{{ job.company }}</p>
+            <p>{{ job.location }} · {{ job.type }}</p>
+            <p>{{ job.description }}</p>
+
+            {% if job.apply_url %}
+
+    <a href="{{ job.apply_url }}"
+       class="primary-btn"
+       target="_blank"
+       rel="noopener noreferrer">
+        View & Apply
+    </a>
+
+    <p class="job-source">Source: USAJOBS</p>
+
+{% else %}
+
+    <button class="primary-btn" disabled>
+        View Details
+    </button>
+
+{% endif %}
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+            <h3>No jobs found</h3>
+            <p>Try changing your search or filters.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

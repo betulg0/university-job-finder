@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Verify Identity | JobFinder{% endblock %}
+
+{% block content %}
+
+<section class="auth-container">
+
+    <div class="auth-card">
+
+        <div class="auth-heading">
+            <h1>Verify Your Identity</h1>
+            <p>Enter the six-digit code from Google Authenticator.</p>
+        </div>
+
+        {% if error %}
+            <div class="auth-error">{{ error }}</div>
+        {% endif %}
+
+        <form class="auth-form" method="POST">
+
+            <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token }}">
+
+            <label for="code">Verification Code</label>
+
+            <input type="text"
+                   id="code"
+                   name="code"
+                   class="otp-input"
+                   placeholder="000000"
+                   maxlength="6"
+                   minlength="6"
+                   pattern="[0-9]{6}"
+                   inputmode="numeric"
+                   autocomplete="one-time-code"
+                   required>
+
+            <button type="submit" class="auth-btn">
+                Verify Code
+            </button>
+
+        </form>
+
+        <p class="security-note">
+            Your verification code refreshes every 30 seconds.
+        </p>
+
+        <div class="auth-divider"></div>
+
+        <p class="auth-switch">
+            <a href="{{ url_for('login') }}">Back to Login</a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Home | JobFinder{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-background">
+        <img src="{{ url_for('static', filename='images/hero1.png') }}" alt="">
+        <img src="{{ url_for('static', filename='images/hero2.jpg') }}" alt="">
+        <img src="{{ url_for('static', filename='images/hero3.jpg') }}" alt="">
+        <img src="{{ url_for('static', filename='images/hero4.jpg') }}" alt="">
+        <img src="{{ url_for('static', filename='images/hero5.jpg') }}" alt="">
+    </div>
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+        <span class="hero-label">YOUR CAREER STARTS HERE</span>
+
+        <h1>Find your next opportunity.</h1>
+
+        <p>Discover jobs and internships tailored to university students.</p>
+
+        <form class="search-bar" action="{{ url_for('jobs') }}" method="GET">
+            <input type="text" name="search" placeholder="Job title, company, or keyword">
+            <button type="submit">Search Jobs</button>
+        </form>
+    </div>
+
+</section>
+
+<section class="opportunities">
+
+    <h2>Explore Opportunities</h2>
+    <p>Everything you need to take the next step in your career.</p>
+
+    <div class="quick-access-grid">
+
+        <a href="{{ url_for('jobs', category='campus') }}" class="quick-access-card">
+            <img src="{{ url_for('static', filename='images/school.svg') }}" alt="">
+            <h3>Campus Jobs</h3>
+            <p>Explore employment opportunities within your university.</p>
+        </a>
+
+        <a href="{{ url_for('jobs', category='external') }}" class="quick-access-card">
+            <img src="{{ url_for('static', filename='images/suitcase.svg') }}" alt="">
+            <h3>External Jobs</h3>
+            <p>Discover jobs and internships from external employers.</p>
+        </a>
+
+        <a href="{{ url_for('profile') }}" class="quick-access-card">
+            <img src="{{ url_for('static', filename='images/resume.svg') }}" alt="">
+            <h3>Upload Resume</h3>
+            <p>Build your profile and showcase your experience.</p>
+        </a>
+
+        <a href="{{ url_for('profile') }}" class="quick-access-card">
+            <img src="{{ url_for('static', filename='images/checklist.svg') }}" alt="">
+            <h3>My Applications</h3>
+            <p>Keep track of your job applications and progress.</p>
+        </a>
+
+    </div>
+
+</section>
+
+<section class="recent-jobs">
+
+    <div class="section-heading">
+        <h2>Recently Posted Jobs</h2>
+        <a href="{{ url_for('jobs') }}">View All Jobs →</a>
+    </div>
+
+    <div class="job-grid">
+
+        <div class="job-card">
+            <div class="job-card-top">
+                <div class="company-icon">B</div>
+                <span class="job-tag">On Campus</span>
+            </div>
+
+            <h3>IT Support Assistant</h3>
+            <p>Baruch College</p>
+            <p>New York, NY · Part-time</p>
+
+            <a href="{{ url_for('jobs', search='IT Support Assistant') }}">
+                View Opportunity →
+            </a>
+        </div>
+
+        <div class="job-card">
+            <div class="job-card-top">
+                <div class="company-icon">E</div>
+                <span class="job-tag">Internship</span>
+            </div>
+
+            <h3>Data Analyst Intern</h3>
+            <p>Example Company</p>
+            <p>New York, NY · Hybrid</p>
+
+            <a href="{{ url_for('jobs', search='Data Analyst Intern') }}">
+                View Opportunity →
+            </a>
+        </div>
+
+        <div class="job-card">
+            <div class="job-card-top">
+                <div class="company-icon">B</div>
+                <span class="job-tag">On Campus</span>
+            </div>
+
+            <h3>Research Assistant</h3>
+            <p>Baruch College</p>
+            <p>New York, NY · Part-time</p>
+
+            <a href="{{ url_for('jobs', search='Research Assistant') }}">
+                View Opportunity →
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
